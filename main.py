@@ -24,14 +24,18 @@ def homepage():
 
 def course(path):
 	if len(path) == 1:
-		page = getpage("course.xml", [])
-		return (page.replace("{titlesign}", "Course List"), "200 OK")
-	elif path[-1] in ["python.html"]: #to be replaced with actual courses.
-		name = path[-1].replace(".html","")
-		page = getpage(f"{name}.xml", [])
-		return (page.replace("{titlesign}",name.capitalize()), "200 OK")
+		name = "course"
+		tSign = "Course List"
+		erInfo = ""
 	else:
-		return (f"Course '{path[-1]}' not found.", "404 Not Found")
+		name = path[-1].replace(".html","")
+		tSign = name.capitalize()
+		erInfo = "Course "
+	try:
+		page = getpage(f"{name}.xml", [])
+		return (page.replace("{titlesign}",tSign), "200 OK")
+	except:
+		return (f"404: {erInfo}'{tSign}' not found.", "404 Not Found")
 
 def server(environ, start_response):
 	path_info = environ['PATH_INFO']
@@ -41,6 +45,10 @@ def server(environ, start_response):
 		path.remove("")
 
 	CT = "text/html"
+
+	if request_method not in ["GET"]:
+		response_body = f"405: Method {request_method} Not Allowed"
+		status = "405 Method Not Allowed"
 
 	if request_method == "GET":
 		if path == [] or path[0] == "home":
