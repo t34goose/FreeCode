@@ -3,7 +3,7 @@
 <body>
 	<div class="home">
 		<h1 class="errMsg">Error {errNo}!</h1> <br />
-        <h3 class="errMsg"> The page you're looking for doesn't exist. </h3>
+        <h3 class="errMsg"> {errMessage} </h3>
 	</div>
 </body>
 </xml>
