@@ -91,6 +91,15 @@ body {
 	background-color: rgba(255, 255, 255,0.9);
 }
 
+h1.errMsg {
+	font-size: 4.5rem;
+	line-height: 0.8;
+}
+
+h3.errMsg {
+	line-height: 0.1;
+}
+
 .introText {
     display: block;
     white-space: normal;

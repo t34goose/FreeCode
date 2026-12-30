@@ -13,8 +13,11 @@ def getpage(filename, path):
 		html = parsefle("html/" + filename)
 		status = "200 OK"
 	except:
-		html = f"404: File {filename} not found."
 		status = "404 Not Found"
+		try:
+			html = parsefle("html/errors.xml").replace("{errNo}", "404")
+		except:
+			html = f"404: File {filename} not found."
 	return html, status
 
 def getcss(filename):
@@ -25,6 +28,7 @@ def getcss(filename):
 	except:
 		css = f"404: File {filename} not found."
 		status = "404 Not Found"
+	print(css)
 	return css, status
 
 def homepage():
