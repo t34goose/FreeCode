@@ -9,33 +9,37 @@ else:
 	port = int(sys.argv[1])
 
 def getpage(filename, path):
-	html = parsefle("html/" + filename)
-
-	return html
+	try:
+		html = parsefle("html/" + filename)
+		status = "200 OK"
+	except:
+		html = f"404: File {filename} not found."
+		status = "404 Not Found"
+	return html, status
 
 def getcss(filename):
-	with open(f"html/{filename}") as f:
-		css = f.read()
-	return css
+	try:
+		with open(f"html/{filename}") as f:
+			css = f.read()
+		status = "200 OK"
+	except:
+		css = f"404: File {filename} not found."
+		status = "404 Not Found"
+	return css, status
 
 def homepage():
-	page = getpage("index.xml", [])
-	return page.replace("{titlesign}", "Home")
+	page, status = getpage("index.xml", [])
+	return page.replace("{titlesign}", "Home"), status
 
 def course(path):
 	if len(path) == 1:
 		name = "course"
 		tSign = "Course List"
-		erInfo = ""
 	else:
 		name = path[-1].replace(".html","")
 		tSign = name.capitalize()
-		erInfo = "Course "
-	try:
-		page = getpage(f"{name}.xml", [])
-		return (page.replace("{titlesign}",tSign), "200 OK")
-	except:
-		return (f"404: {erInfo}'{tSign}' not found.", "404 Not Found")
+	page, status = getpage(f"{name}.xml", [])
+	return (page.replace("{titlesign}",tSign), status)
 
 def server(environ, start_response):
 	path_info = environ['PATH_INFO']
@@ -47,24 +51,26 @@ def server(environ, start_response):
 	CT = "text/html"
 
 	if request_method not in ["GET"]:
-		response_body = f"405: Method {request_method} Not Allowed"
+		response_body = f"405: Method {request_method} not allowed"
 		status = "405 Method Not Allowed"
 
 	if request_method == "GET":
 		if path == [] or path[0] == "home":
-			response_body = homepage().encode("utf-8")
-			status = "200 OK"
+			response_body, status = homepage()
+			response_body = response_body.encode("utf-8")
 		elif path[0] == "course":
 			response_body, status = course(path)
 			response_body = response_body.encode("utf-8")
 		elif path[-1].endswith(".css"):
-			response_body = getcss(path[-1]).encode("utf-8")
-			CT = "text/css"
-			status = "200 OK"
+			response_body, status = getcss(path[-1])
+			response_body = response_body.encode("utf-8")
+			if status == "200 OK":
+				CT = "text/css"
 		elif path[-1].endswith(".svg"):
-			response_body = getcss(path[-1]).encode("utf-8")
-			CT = "image/svg+xml"
-			status = "200 OK"
+			response_body, status = getcss(path[-1])
+			response_body = response_body.encode("utf-8")
+			if status == "200 OK":
+				CT = "image/svg+xml"
 
 	headers = [('Content-type', CT)]
 	start_response(status, headers)
