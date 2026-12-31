@@ -67,6 +67,9 @@ def server(environ, start_response):
 		elif path[0] == "course":
 			response_body, status = course(path)
 			response_body = response_body.encode("utf-8")
+		elif path[0] in ["login", "register"]:
+			page, status = getpage(f"{path[0]}.xml", [])
+			response_body = page.replace("{titlesign}", "Login").encode("utf-8")
 		elif path[-1].endswith(".css"):
 			response_body, status = getcss(path[-1])
 			response_body = response_body.encode("utf-8")

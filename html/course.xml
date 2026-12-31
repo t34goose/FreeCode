@@ -1,0 +1,20 @@
+<xml>
+<include src="html/nav.xml" />
+<body>
+	<div class="home">
+		<h1>Courses Available:</h1>
+	</div>
+	<div class="homeContent">
+		<div class="intro">
+			<div class="introButton">
+				<a href="/course/python"><b>Python</b></a>
+			</div>
+			<div class="introText">
+				<p>
+					An introduction to Python; Work in Progess.
+				</p>
+			</div>
+		</div>
+	</div>
+</body>
+</xml>
