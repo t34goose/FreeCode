@@ -15,7 +15,7 @@ def getpage(filename, path):
 	except:
 		status = "404 Not Found"
 		try:
-			html = parsefle("html/errors.xml").replace("{errNo}", "404").replace("{errMessage}","The page you're looking for doesn't exist.")
+			html = parsefle("html/errors.xml").replace("{errNo}", "404").replace("{errMessage}",f"The page you're looking for, {filename.split(".",1)[0]}, doesn't exist.")
 		except:
 			html = f"404: File {filename} not found."
 	return html, status
@@ -54,7 +54,10 @@ def server(environ, start_response):
 	CT = "text/html"
 
 	if request_method not in ["GET"]:
-		response_body = f"405: Method {request_method} not allowed"
+		try:
+			response_body = getpage("errors.xml",[])[0].replace("{errNo}", "404").replace("{errMessage}",f"The method {request_method} is not allowed.")
+		except:
+			response_body = f"405: Method {request_method} not allowed"
 		status = "405 Method Not Allowed"
 
 	if request_method == "GET":
@@ -74,6 +77,9 @@ def server(environ, start_response):
 			response_body = response_body.encode("utf-8")
 			if status == "200 OK":
 				CT = "image/svg+xml"
+		else:
+			response_body = getpage("errors.xml",[])[0].replace("{errNo}", "404").replace("{errMessage}",f"The page you're looking for, {path[-1]}, doesn't exist.").encode("utf-8")
+			status = "404 Not Found"
 
 	headers = [('Content-type', CT)]
 	start_response(status, headers)
