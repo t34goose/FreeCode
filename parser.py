@@ -39,7 +39,7 @@ def compile(xml):
 			h += ">"
 			if i.tag not in ["br","img","hr","input"]:
 				if i.text:
-					h += i.text.replace("\n", "").replace("\t", "")
+					h += i.text
 				f = compile(i)
 				for j in f[0]:
 					if i.tag not in ["a", "button","br","img","hr","input"]:
@@ -53,7 +53,7 @@ def compile(xml):
 					h += "\n"
 				h += f"</{i.tag}>"
 			if i.tail:
-				h += i.tail.replace("\n", "").replace("\t", "")
+				h += i.tail#.replace("\n", "").replace("\t", "")
 			body.append(h)
 
 	return head, body

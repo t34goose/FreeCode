@@ -4,7 +4,7 @@
 	<div class="home">
 		<h1>Courses Available:</h1>
 	</div>
-	<div class="homeContent">
+	<div class="pageContent">
 		<div class="intro">
 			<div class="introButton">
 				<a href="/course/python"><b>Python</b></a>

@@ -1,0 +1,31 @@
+<xml>
+<include src="html/nav.xml" />
+<body>
+	<div class="home">
+		<h1>Introduction to Python</h1>
+	</div>
+	<div class="pageContent">
+        <br /><h2>If Statements</h2>
+        <p>An <code>if</code> statement runs a block of code when its condition is true. They have syntax:<br />
+        <pre><code>if condition:
+    code block</code></pre></p>
+        <h2>Conditions</h2>
+        <p>Logical conditions in Python are:<br /><ul>
+        <li><code>==</code> for equal to</li>
+        <li><code>!=</code> for not equal to</li>
+        <li><code>&lt;=</code> for less than or equal to</li>
+        <li><code>&gt;=</code> for greater than or equal to</li>
+        <li><code>&lt;</code> for less than</li>
+        <li><code>&gt;</code> for greater than</li></ul></p>
+        <h2>Examples</h2>
+        <pre><code>x = 2
+if x &lt; 3:
+    print("Hello!")</code></pre>
+		<h3>What will this program print?</h3>
+		<details>
+			<summary>Reveal answer</summary>
+			<p><code>Hello!</code> is printed because 2 is less than 3.</p>
+		</details>
+	</div>
+</body>
+</xml>
