@@ -46,6 +46,66 @@ body {
 	padding:0px 40px 20px;
 }
 
+.question {
+	white-space: pre-wrap;
+}
+.option {
+	background-color: rgba(255, 86, 86, 0.666);
+	border-radius: 15px;
+	padding: 12px 40px;
+	font-size: 1rem;
+	white-space: pre-wrap;
+	font-weight: bolder;
+	font-family: inherit; 
+	border: none;
+	cursor: pointer;
+	transition: background-color 0.3s ease;
+}
+.option:hover {
+	background-color: rgba(255, 86, 86, 0.9);
+}
+.restart {
+	background-color: rgba(255, 255, 255, 0.666);
+	border-radius: 15px;
+	padding: 12px 45px;
+	font-size: 1rem;
+	font-weight: bolder;
+	font-family: inherit; 
+	border: none;
+	cursor: pointer;
+	transition: background-color 0.3s ease;
+	margin-top: 10px;
+}
+.question {
+	margin:10px 10px;
+	text-align: left;
+}
+.restart:hover {
+	background-color: rgba(255, 255, 255,0.9);
+}
+.optionList {
+	text-align: left;
+	display:flex;
+	flex-direction: column;
+	gap:5px;
+	margin-bottom: 10px;
+}
+
+.quiz {
+	background: rgba(255, 255, 255, 0.7);
+	border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+	justify-content: center;
+	width: 90%;
+	max-width: 600px;
+    box-sizing: border-box;
+	display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .homeContent {
 	position: absolute;
 	top: 90px;

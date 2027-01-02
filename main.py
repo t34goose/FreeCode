@@ -12,7 +12,7 @@ def getpage(filename, path):
 	try:
 		html = parsefle("html/" + filename)
 		status = "200 OK"
-	except:
+	except (IsADirectoryError, FileNotFoundError):
 		status = "404 Not Found"
 		try:
 			html = parsefle("html/errors.xml").replace("{errNo}", "404").replace("{errMessage}",f"The page you're looking for, {filename.split(".",1)[0]}, doesn't exist.")
@@ -25,10 +25,21 @@ def getcss(filename):
 		with open(f"html/{filename}") as f:
 			css = f.read()
 		status = "200 OK"
-	except:
+	except (IsADirectoryError, FileNotFoundError):
 		css = f"404: File {filename} not found."
 		status = "404 Not Found"
 	return css, status
+
+def getico(filename):
+	try:
+		with open(f"html/{filename}","rb") as f:
+			ico = f.read()
+		status = "200 OK"
+	except (IsADirectoryError, FileNotFoundError):
+		ico = b""
+		status = "404 Not Found"
+	return ico, status
+
 
 def homepage():
 	page, status = getpage("index.xml", [])
@@ -80,6 +91,15 @@ def server(environ, start_response):
 			response_body = response_body.encode("utf-8")
 			if status == "200 OK":
 				CT = "image/svg+xml"
+		elif path[-1].endswith(".js"):
+			response_body, status = getcss(path[-1])
+			response_body = response_body.encode("utf-8")
+			if status == "200 OK":
+				CT = "text/javascript"
+		elif path[-1].endswith(".ico"):
+			response_body, status = getico(path[-1])
+			if status == "200 OK":
+				CT = "image/x-icon"
 		else:
 			response_body = getpage("errors.xml",[])[0].replace("{errNo}", "404").replace("{errMessage}",f"The page you're looking for, {path[-1]}, doesn't exist.").encode("utf-8")
 			status = "404 Not Found"

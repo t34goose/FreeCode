@@ -26,6 +26,14 @@ if x &lt; 3:
 			<summary>Reveal answer</summary>
 			<p><code>Hello!</code> is printed because 2 is less than 3.</p>
 		</details>
+        <h2>Quiz</h2>
+        <div class="quiz">
+            <div class="question"></div><br />
+            <div class="optionList"></div>
+            <div class="result">Score: <span id="score">0</span></div>
+            <button class="restart">Restart Quiz</button>
+        </div>
 	</div>
 </body>
+<js src="/xml/quiz.js" />
 </xml>

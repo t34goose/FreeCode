@@ -23,7 +23,7 @@ def compile(xml):
 		if i.tag == "css":
 			head.append(f"<link rel=\"stylesheet\" href=\"{i.attrib["src"]}\">")
 		elif i.tag == "js":
-			body.append(f"<script src=\"{i.attrib["src"]}\">")
+			body.append(f"<script src=\"{i.attrib["src"]}\"></script>")
 		elif i.tag == "head":
 			h = compile(i)
 			head += h[0]
@@ -53,7 +53,7 @@ def compile(xml):
 					h += "\n"
 				h += f"</{i.tag}>"
 			if i.tail:
-				h += i.tail#.replace("\n", "").replace("\t", "")
+				h += i.tail
 			body.append(h)
 
 	return head, body
